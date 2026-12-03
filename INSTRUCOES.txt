@@ -1,0 +1,14 @@
+JC SST — INSTRUÇÕES RÁPIDAS
+
+1. Extraia o arquivo ZIP.
+2. No GitHub, abra o repositório JC-SST.
+3. Remova os arquivos antigos index.html e manifest.json apenas depois de confirmar que o ZIP foi extraído corretamente.
+4. Envie o conteúdo da pasta JC-SST-Flutter para a raiz do repositório (incluindo pubspec.yaml, lib e .github).
+5. Faça Commit changes na branch main.
+6. Abra a aba Actions.
+7. Selecione "Gerar APK JC SST" e aguarde a execução terminar.
+8. Baixe o artefato "jc-sst-apk" e extraia o APK.
+
+O arquivo README.md também será substituído pelo novo README do Flutter.
+
+Nota: não envie a pasta externa JC-SST-Flutter como uma subpasta dentro do repositório. Os arquivos internos devem ficar diretamente na raiz do repositório.
