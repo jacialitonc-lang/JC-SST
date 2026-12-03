@@ -1,22 +1,24 @@
-const CACHE = "jc-sst-v1";
-const ARQUIVOS = ["./", "./index.html", "./manifest.json"];
+# JC SST
 
-self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARQUIVOS)));
-  self.skipWaiting();
-});
+Aplicativo de Segurança do Trabalho.
 
-self.addEventListener("activate", (e) => {
-  e.waitUntil(
-    caches.keys().then((ks) =>
-      Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))
-    )
-  );
-  self.clients.claim();
-});
+## Sobre
+Ferramenta destinada aos profissionais
+de Segurança do Trabalho.
 
-self.addEventListener("fetch", (e) => {
-  e.respondWith(
-    caches.match(e.request).then((r) => r || fetch(e.request))
-  );
-});
+## Recursos
+- APR
+- Checklists
+- Inspeções
+- Fichas de EPI
+- Relatórios
+- Treinamentos
+- Planos de ação
+
+## Características
+- Funcionamento offline
+- Cadastro individual
+- Identificação profissional
+- Documentos digitais
+
+JC SST - Segurança em suas mãos!
