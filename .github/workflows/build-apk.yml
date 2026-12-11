@@ -49,6 +49,7 @@ jobs:
       - name: Gerar APK
         run: |
           cd "${{ steps.locate.outputs.dir }}"
+          flutter create --platforms=android .
           flutter build apk --release
 
       - name: Disponibilizar APK
