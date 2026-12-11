@@ -50,7 +50,13 @@ jobs:
         run: |
           cd "${{ steps.locate.outputs.dir }}"
           flutter create --platforms=android .
-          flutter build apk --release
+          ok=0
+          for i in 1 2 3 4; do
+            if flutter build apk --release; then ok=1; break; fi
+            echo "Tentativa $i falhou, aguardando 90s..."
+            sleep 90
+          done
+          [ "$ok" = 1 ]
 
       - name: Disponibilizar APK
         uses: actions/upload-artifact@v4
