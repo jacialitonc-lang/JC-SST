@@ -1,18 +1,12 @@
-
-name: Gerar APK JC SST
+name: Compilar aplicativo Android
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - 'JC-SST-Flutter-Android.zip'
-      - '.github/workflows/build-apk.yml'
   workflow_dispatch:
+  push:
+    branches: [main]
 
 jobs:
   build:
-    name: Compilar aplicativo Android
     runs-on: ubuntu-latest
 
     steps:
@@ -39,22 +33,20 @@ jobs:
       - name: Localizar projeto
         id: locate
         run: |
-          FILE=$(find app-source -name pubspec.yaml -print -quit)
+          FILE=$(find app-source -name pubspec.yaml | head -n 1)
           if [ -z "$FILE" ]; then
-            echo "Arquivo pubspec.yaml não encontrado!"
+            echo "Arquivo pubspec.yaml não encontrado"
             exit 1
           fi
           DIR=$(dirname "$FILE")
           echo "dir=$DIR" >> "$GITHUB_OUTPUT"
 
       - name: Instalar dependências
-        working-directory: app-source
         run: |
           cd "${{ steps.locate.outputs.dir }}"
           flutter pub get
 
       - name: Gerar APK
-        working-directory: app-source
         run: |
           cd "${{ steps.locate.outputs.dir }}"
           flutter build apk --release
@@ -62,6 +54,5 @@ jobs:
       - name: Disponibilizar APK
         uses: actions/upload-artifact@v4
         with:
-          name: jc-sst-apk
-          path: app-source/${{ steps.locate.outputs.dir }}/build/app/outputs/flutter-apk/app-release.apk
-          if-no-files-found: error
+          name: JC-SST-apk
+          path: ${{ steps.locate.outputs.dir }}/build/app/outputs/flutter-apk/app-release.apk
